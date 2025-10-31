@@ -1,0 +1,18 @@
+version: 1
+tasks:
+  scaffold:
+    prompt: prompts/codex-scaffold.md
+    files:
+      - package.json
+      - tsconfig.json
+      - checklists/wcag22.yaml
+      - src/**/*.ts
+      - prompts/**/*.md
+  review-run:
+    foreach:
+      path: ".wcag-ai/prompts"
+      pattern: "*.md"
+    run:
+      promptFromFile: "${item.path}"
+      saveJson: ".wcag-ai/out/${item.basename}.json"
+      saveMarkdown: ".wcag-ai/out/${item.basename}.md"

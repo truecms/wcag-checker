@@ -1,0 +1,144 @@
+version: "2.2"
+levels: [A, AA, AAA]
+
+criteria:
+  - id: "1.1.1"
+    name: "Non-text content"
+    level: "A"
+    automated:
+      axeTags: ["wcag2a", "wcag111"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["htmlFragment", "ariaTree", "imgAlts", "formLabels"]
+      normative: "https://www.w3.org/TR/WCAG22/#non-text-content"
+
+  - id: "1.3.1"
+    name: "Info and Relationships"
+    level: "A"
+    automated:
+      axeTags: ["wcag2a", "wcag131"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["landmarks", "headings", "lists", "tables"]
+      normative: "https://www.w3.org/TR/WCAG22/#info-and-relationships"
+
+  - id: "1.4.3"
+    name: "Contrast (Minimum)"
+    level: "AA"
+    automated:
+      axeTags: ["wcag21aa", "wcag143"]
+    analyzers: ["colour"]
+    thresholds:
+      minRatio: 4.5
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["contrastFindings", "screenshots"]
+      normative: "https://www.w3.org/TR/WCAG22/#contrast-minimum"
+
+  - id: "1.4.11"
+    name: "Non-text Contrast"
+    level: "AA"
+    analyzers: ["colour"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["uiComponentContrast"]
+      normative: "https://www.w3.org/TR/WCAG22/#non-text-contrast"
+
+  - id: "2.1.1"
+    name: "Keyboard"
+    level: "A"
+    automated:
+      axeTags: ["wcag2a", "wcag211"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["focusTrace", "keyboardTraps"]
+      normative: "https://www.w3.org/TR/WCAG22/#keyboard"
+
+  - id: "2.4.7"
+    name: "Focus Visible"
+    level: "AA"
+    automated:
+      axeTags: ["wcag21aa", "wcag247"]
+    analyzers: ["focus"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["focusTrace", "screenshots"]
+    normative: "https://www.w3.org/TR/WCAG22/#focus-visible"
+
+  - id: "2.4.11"
+    name: "Focus Appearance (Minimum)"
+    level: "AA"
+    analyzers: ["focus"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["focusIndicatorMetrics", "screenshots"]
+    normative: "https://www.w3.org/TR/WCAG22/#focus-appearance-minimum"
+
+  - id: "2.4.12"
+    name: "Focus Not Obscured (Minimum)"
+    level: "AA"
+    analyzers: ["focus"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["obscuredFocusEvents", "screenshots"]
+    normative: "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum"
+
+  - id: "2.4.13"
+    name: "Focus Appearance (Enhanced)"
+    level: "AAA"
+    analyzers: ["focus"]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["focusIndicatorMetrics", "screenshots"]
+    normative: "https://www.w3.org/TR/WCAG22/#focus-appearance"
+
+  - id: "2.5.7"
+    name: "Dragging Movements"
+    level: "AA"
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["gestures", "keyboardAlternatives"]
+    normative: "https://www.w3.org/TR/WCAG22/#dragging-movements"
+
+  - id: "2.5.8"
+    name: "Target Size (Minimum)"
+    level: "AA"
+    analyzers: ["targets"]
+    thresholds:
+      minBox: [24, 24]
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["pointerTargets"]
+    normative: "https://www.w3.org/TR/WCAG22/#target-size-minimum"
+
+  - id: "3.2.6"
+    name: "Consistent Help"
+    level: "A"
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["helpEntryPoints", "navigationStructure"]
+    normative: "https://www.w3.org/TR/WCAG22/#consistent-help"
+
+  - id: "3.3.7"
+    name: "Redundant Entry"
+    level: "A"
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["forms", "reusedData"]
+    normative: "https://www.w3.org/TR/WCAG22/#redundant-entry"
+
+  - id: "3.3.8"
+    name: "Accessible Authentication (Minimum)"
+    level: "AA"
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["authFlow", "screenshots", "userJourney"]
+    normative: "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum"
+
+  - id: "3.3.9"
+    name: "Accessible Authentication (Enhanced)"
+    level: "AAA"
+    ai:
+      template: "prompts/criterion.md"
+      inputs: ["authFlow", "screenshots", "userJourney"]
+    normative: "https://www.w3.org/TR/WCAG22/#accessible-authentication-no-exception"
